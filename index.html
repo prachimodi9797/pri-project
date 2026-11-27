@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University Staff Face Recognition System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<div class="logo">
+<div class="logo-circle">U</div>
+<div>
+<h2>UNIVERSITY</h2>
+<p>Staff Monitoring</p>
+</div>
+</div>
+
+<nav>
+<button class="nav-btn active" onclick="showPage('dashboard')">🏠 Dashboard</button>
+<button class="nav-btn" onclick="showPage('register')">👤 Register Staff</button>
+<button class="nav-btn" onclick="showPage('entry')">🟢 Entry Gate</button>
+<button class="nav-btn" onclick="showPage('exit')">🟠 Exit Gate</button>
+<button class="nav-btn" onclick="showPage('attendance')">📋 Attendance</button>
+</nav>
+
+<button class="logout-btn" onclick="logout()">🚪 Exit</button>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<!-- TOP BAR -->
+<header class="topbar">
+<div>
+<h1>Staff Face Recognition System</h1>
+<p>University Entry & Exit Monitoring</p>
+</div>
+<div class="system-status">
+<span class="status-dot"></span>
+System Online
+</div>
+</header>
+
+<!-- ================= DASHBOARD ================= -->
+<section id="dashboard" class="page active-page">
+<div class="welcome">
+<div>
+<h2>Welcome to Staff Monitoring System</h2>
+<p>Face recognition based system for monitoring university staff entry and exit.</p>
+</div>
+<div class="date-box">
+<span id="currentDate"></span>
+<strong id="currentTime"></strong>
+</div>
+</div>
+
+<!-- STATISTICS -->
+<div class="cards">
+<div class="card blue">
+<div class="card-icon">👥</div>
+<div>
+<p>Total Staff</p>
+<h2 id="totalStaff">0</h2>
+</div>
+</div>
+
+<div class="card green">
+<div class="card-icon">🟢</div>
+<div>
+<p>Currently Inside</p>
+<h2 id="insideStaff">0</h2>
+</div>
+</div>
+
+<div class="card orange">
+<div class="card-icon">🚪</div>
+<div>
+<p>Today's Exits</p>
+<h2 id="todayExits">0</h2>
+</div>
+</div>
+
+<div class="card purple">
+<div class="card-icon">🕒</div>
+<div>
+<p>Today's Records</p>
+<h2 id="todayRecords">0</h2>
+</div>
+</div>
+</div>
+
+<!-- GATE MONITORING -->
+<div class="section-title">
+<h2>Gate Monitoring</h2>
+</div>
+
+<div class="gate-container">
+<div class="gate-card entry-card">
+<div class="gate-icon">🟢</div>
+<div>
+<h3>Entry Gate</h3>
+<p>Camera 1 is used to detect and recognize university staff members.</p>
+<span class="camera-status">● Camera Available</span>
+</div>
+<button onclick="showPage('entry')">Open Entry Camera</button>
+</div>
+
+<div class="gate-card exit-card">
+<div class="gate-icon">🟠</div>
+<div>
+<h3>Exit Gate</h3>
+<p>Camera 2 is used to monitor staff members leaving the university premises.</p>
+<span class="camera-status orange-status">● Camera Available</span>
+</div>
+<button onclick="showPage('exit')">Open Exit Camera</button>
+</div>
+</div>
+</section>
+
+<!-- ================= REGISTER STAFF ================= -->
+<section id="register" class="page">
+<div class="page-title">
+<h2>Register Staff Member</h2>
+<p>Add staff information and capture face data automatically.</p>
+</div>
+
+<div class="form-card" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 900px;">
+<div class="camera-screen-box" style="display: flex; flex-direction: column; align-items: center; background: #0f172a; padding: 15px; border-radius: 10px; color: white;">
+<h4 style="margin-bottom: 10px;">Registration Camera</h4>
+<video id="registerCamera" autoplay playsinline muted style="width: 100%; max-width: 320px; border-radius: 8px; background: #000;"></video>
+<div id="registerCameraStatus" class="auto-capture-status" style="margin-top: 10px; font-size: 13px; color: #93c5fd; text-align: center;">Initializing AI models...</div>
+</div>
+
+<form onsubmit="registerStaff(event)" style="display: flex; flex-direction: column; justify-content: center;">
+<label for="employeeId">Employee ID</label>
+<input type="text" id="employeeId" placeholder="Example: EMP001" required style="padding: 10px; margin-bottom: 10px; border: 1px solid #cbd5e1; border-radius: 6px;">
+
+<label for="staffName">Staff Name</label>
+<input type="text" id="staffName" placeholder="Enter staff name" required style="padding: 10px; margin-bottom: 10px; border: 1px solid #cbd5e1; border-radius: 6px;">
+
+<label for="department">Department</label>
+<input type="text" id="department" placeholder="Example: Computer Science" required style="padding: 10px; margin-bottom: 15px; border: 1px solid #cbd5e1; border-radius: 6px;">
+
+<button type="submit" class="primary-btn" style="padding: 12px; background: #2563eb; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">Auto Capture & Register</button>
+<!-- Registered Staff List & Delete Option -->
+<div class="staff-list-container" style="margin-top: 30px;">
+    <h3>Registered Staff List</h3>
+    <table id="registeredStaffTable" border="1" style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+            <tr style="background-color: #f4f4f4;">
+                <th style="padding: 10px;">Employee ID</th>
+                <th style="padding: 10px;">Staff Name</th>
+                <th style="padding: 10px;">Department</th>
+                <th style="padding: 10px;">Registered At</th>
+                <th style="padding: 10px;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Yahan script.js automatically staff aur Delete button load karega -->
+        </tbody>
+    </table>
+</div>
+</form>
+</div>
+</section>
+
+
+<!-- ================= ENTRY GATE ================= -->
+<section id="entry" class="page">
+<div class="page-title">
+<h2>Entry Gate - Camera 1</h2>
+<p>Automatic face detection for staff entry.</p>
+</div>
+
+<div class="camera-page">
+<div class="camera-screen-box">
+<video id="entryCamera" autoplay playsinline muted></video>
+<div id="entryCameraStatus" class="auto-capture-status">Loading models for entry scan...</div>
+<div class="captured-face-box">
+<h4>Automatically Captured Face</h4>
+<canvas id="entryCaptureCanvas" width="200" height="150" style="display:block; border-radius:6px; border:2px solid #16a34a; margin:0 auto;"></canvas>
+<p id="entryCaptureMessage">Looking for face...</p>
+</div>
+</div>
+
+<div class="recognition-panel">
+<h3>Recognized Staff</h3>
+<div class="profile">
+<div class="profile-picture">👤</div>
+<h2 id="entryName">No Person Detected</h2>
+<p id="entryId">Employee ID: ---</p>
+</div>
+<div class="details">
+<div><span>Date</span><strong id="entryDate">---</strong></div>
+<div><span>Entry Time</span><strong id="entryTime">---</strong></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ================= EXIT GATE ================= -->
+<section id="exit" class="page">
+<div class="page-title">
+<h2>Exit Gate - Camera 2</h2>
+<p>Automatic face detection for staff exit.</p>
+</div>
+
+<div class="camera-page">
+<div class="camera-screen-box">
+<video id="exitCamera" autoplay playsinline muted></video>
+<div id="exitCameraStatus" class="auto-capture-status">Loading models for exit scan...</div>
+<div class="captured-face-box">
+<h4>Automatically Captured Face</h4>
+<canvas id="exitCaptureCanvas" width="200" height="150" style="display:block; border-radius:6px; border:2px solid #ea580c; margin:0 auto;"></canvas>
+<p id="exitCaptureMessage">Looking for face...</p>
+</div>
+</div>
+
+<div class="recognition-panel">
+<h3>Recognized Staff</h3>
+<div class="profile">
+<div class="profile-picture">👤</div>
+<h2 id="exitName">No Person Detected</h2>
+<p id="exitId">Employee ID: ---</p>
+</div>
+<div class="details">
+<div><span>Date</span><strong id="exitDate">---</strong></div>
+<div><span>Exit Time</span><strong id="exitTime">---</strong></div>
+<div><span>Time Inside</span><strong id="timeInside">---</strong></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ================= ATTENDANCE ================= -->
+<section id="attendance" class="page">
+<div class="page-title">
+<h2>Staff Attendance</h2>
+<p>Entry and exit records of university staff.</p>
+</div>
+
+<div class="table-card">
+<div class="table-header">
+<h3>Attendance Records</h3>
+<input type="text" id="searchBox" placeholder="Search employee..." onkeyup="searchTable()">
+</div>
+
+<table id="attendanceTable">
+<thead>
+<tr>
+<th>Employee ID</th>
+<th>Name</th>
+<th>Entry Time</th>
+<th>Exit Time</th>
+<th>Time Inside</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+
+</tbody>
+</table>
+<div class="search-container" style="margin: 20px 0;">
+    <input type="text" id="searchEmployeeInput" placeholder="Enter Employee ID or Name..." style="padding: 8px; width: 250px;">
+    <button onclick="searchEmployeeHistory()" style="padding: 8px 15px; background: #007bff; color: white; border: none; cursor: pointer;">Search Record</button>
+</div>
+
+<!-- Search Result Table -->
+<table id="employeeHistoryTable" border="1" style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+    <thead>
+        <tr>
+            <th>Employee ID</th>
+            <th>Name</th>
+            <th>Date</th>
+            <th>Entry Time</th>
+            <th>Exit Time</th>
+            <th>Time Inside</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td colspan="7" style="text-align: center;">Search by Name or ID to view history</td>
+        </tr>
+    </tbody>
+</table>
+
+<!-- Total Trip Count Section with Date Filter -->
+<div style="margin-top: 25px; background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
+        <h3>📊 Staff Trip Count</h3>
+        
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <input type="date" id="tripDateFilter" style="padding: 6px 10px; border: 1px solid #ccc; border-radius: 5px;">
+            <button onclick="loadDailyTripCount()" style="padding: 7px 14px; background: #2563eb; color: white; border: none; border-radius: 5px; cursor: pointer;">SEARCH</button>
+            <button onclick="document.getElementById('tripDateFilter').value=''; loadDailyTripCount();" style="padding: 7px 12px; background: #64748b; color: white; border: none; border-radius: 5px; cursor: pointer;">All Records</button>
+        </div>
+
+        <span id="grandTotalTrips" style="font-weight: bold; color: #0056b3; font-size: 16px;">Total Trips: 0</span>
+    </div>
+    
+    <table id="dailyCountTable" border="1" style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+            <tr style="background-color: #f4f4f4;">
+                <th style="padding: 8px;">Employee ID</th>
+                <th style="padding: 8px;">Name</th>
+                <th style="padding: 8px;">Department</th>
+                <th style="padding: 8px;">Total Entries</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Data will be loaded automatically here -->
+        </tbody>
+    </table>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- Stable & Updated Face API Library CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
